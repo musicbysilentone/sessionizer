@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleDevelopmentRegion</key><string>cs</string>
+<key>CFBundleDisplayName</key><string>SESSIONIZER</string>
+<key>CFBundleExecutable</key><string>Sessionizer</string>
+<key>CFBundleIdentifier</key><string>com.silentone.sessionizer</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>Sessionizer</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.3.1</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSCameraUsageDescription</key><string>Kamera tvoří horní část videa.</string>
+<key>NSMicrophoneUsageDescription</key><string>Potřeba jen tehdy, když jako zdroj zvuku vybereš vstup zvukovky.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Hotové video se ukládá na plochu.</string>
+</dict>
+</plist>

@@ -1,0 +1,42 @@
+SESSIONIZER: nahrávání kamery a Abletonu do videa 9:16
+Zkušební verze 0.3.1, macOS 13 a novější
+
+INSTALACE
+1. Otevři aplikaci Terminál.
+2. Napiš slovo bash a za ním mezeru.
+3. Přetáhni do okna Terminálu soubor Sestavit.command a stiskni Enter.
+4. Když se objeví nabídka vývojářských nástrojů Applu, klikni na Instalovat.
+   Po dokončení zopakuj kroky 2 a 3. Celé Xcode není potřeba.
+5. Aplikace se uloží do složky Aplikace ve tvém domovském adresáři a sama se otevře.
+
+POVOLENÍ
+- Kamera: potvrď v okně, které vyskočí.
+- Nahrávání obrazovky: povol v Nastavení, pak aplikaci ukonči a znovu otevři.
+- Plocha: potvrď při ukládání prvního videa.
+
+NASTAVENÍ ABLETONU
+1. V nastavení Abletonu (Display & Input, ve starších verzích Look/Feel)
+   nastav Follow Behavior na Scroll.
+2. V Arrangementu zapni nahoře tlačítko Follow.
+
+NAHRÁVÁNÍ
+1. Pusť na chvíli přehrávání. U Čáry se má objevit Nalezena a u Hlasitosti Signál v pořádku.
+2. Kdyby se čára nenašla, klikni na Označit ručně a pak na čáru v náhledu.
+   Ručně označená čára se nehýbe, takže začni nahrávat, až když je v Abletonu uprostřed.
+3. Tažením v náhledu nebo posuvníkem vedle něj posuň záběr nahoru a dolů.
+   Přiblížení nastav přímo v Abletonu.
+   Úchytem mezi kamerou a Abletonem změníš poměr, nebo vyber třetinu, půlku či dvě třetiny.
+   Během nahrávání je poměr zamčený.
+4. Vyber 30 nebo 60 fps. Když kamera 60 fps neumí, aplikace to napíše.
+5. Klikni na Nahrát video. Přes všechna okna se odpočítá 3, 2, 1.
+   Odpočítávání ve videu nebude.
+6. Zastavíš v malém panelu dole. Video bude na ploše.
+
+ZVUK PŘES ZVUKOVKU
+- Nahraje se všechno, co hraje Ableton. Nástroj nebo mikrofon, který jde ze zvukovky
+  rovnou do sluchátek a v Abletonu není slyšet, ve videu nebude.
+- Když aplikace hlásí ticho nebo jen jeden kanál, vyber v poli Zvuk vstup
+  zvukovky. Funguje to jen u zvukovek, které mají loopback.
+
+KDYŽ SE NĚCO NEPOVEDE
+Pošli Claudovi soubor chyby.txt, nebo screenshot toho, co aplikace píše.

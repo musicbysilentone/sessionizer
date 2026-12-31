@@ -1,0 +1,44 @@
+name: Sestavit
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sestavit pro Apple Silicon i Intel
+        run: |
+          set -euo pipefail
+          xcrun swiftc --version
+          APP=root/Sessionizer.app
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" dist
+          cp Zdroj/Info.plist "$APP/Contents/Info.plist"
+          for ARCH in arm64 x86_64; do
+            xcrun swiftc -O -swift-version 5 -parse-as-library -module-name Sessionizer \
+              -target "$ARCH-apple-macos13.0" -o "Sessionizer-$ARCH" Zdroj/*.swift
+          done
+          lipo -create Sessionizer-arm64 Sessionizer-x86_64 -output "$APP/Contents/MacOS/Sessionizer"
+          codesign --force --sign - "$APP"
+          codesign --verify --strict "$APP"
+      - name: Zkusit spustit
+        run: |
+          root/Sessionizer.app/Contents/MacOS/Sessionizer & PID=$!
+          sleep 8
+          kill -0 $PID && echo "Aplikace běží" && kill $PID
+      - name: Instalátor
+        run: |
+          set -euo pipefail
+          pkgbuild --analyze --root root casti.plist
+          plutil -replace 0.BundleIsRelocatable -bool NO casti.plist
+          VERSION=$(plutil -extract CFBundleShortVersionString raw Zdroj/Info.plist)
+          pkgbuild --root root --component-plist casti.plist --install-location /Applications \
+            --identifier com.silentone.sessionizer --version "$VERSION" "dist/Sessionizer-$VERSION.pkg"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Sessionizer-instalator
+          path: dist/*.pkg
