@@ -23,11 +23,10 @@ jobs:
           gh run download "$RUN_ID" --dir stazeno
           PKG=$(find stazeno -name '*.pkg' | head -1)
           FILE=$(basename "$PKG"); VERSION=${FILE#Sessionizer-}; VERSION=${VERSION%.pkg}
-          SHA=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq .head_sha)
           sha256sum "$PKG"; 7z l "$PKG" || true
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             gh release upload "v$VERSION" "$PKG" --clobber
           else
-            gh release create "v$VERSION" "$PKG" --prerelease --target "$SHA" --title "SESSIONIZER $VERSION" \
+            gh release create "v$VERSION" "$PKG" --prerelease --target "$GITHUB_SHA" --title "SESSIONIZER $VERSION" \
               --notes "Zkušební verze pro macOS 13 a novější (Apple Silicon i Intel). Návod je v souboru CTI ME.txt. / Early test version for macOS 13 or later (Apple Silicon and Intel)."
           fi
