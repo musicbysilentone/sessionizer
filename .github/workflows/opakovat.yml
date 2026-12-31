@@ -1,0 +1,31 @@
+# GitHub občas nemá volný Mac a sestavení po 15 minutách zahodí.
+# Tohle ho pustí znovu. Přestane, jakmile sestavení aktuální verze doběhne (dobře i špatně).
+name: Opakovat sestaveni
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  opakovat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      P: repos/${{ github.repository }}/actions
+    steps:
+      - run: |
+          set -euo pipefail
+          RUNS=$(gh api "$P/workflows/sestavit.yml/runs?head_sha=$GITHUB_SHA&per_page=50" --jq '.workflow_runs[].id')
+          COUNT=0
+          for ID in $RUNS; do
+            COUNT=$((COUNT + 1))
+            JOBS=$(gh api "$P/runs/$ID/jobs?filter=all" --jq '.jobs[]|"\(.status) \(.conclusion)"')
+            if echo "$JOBS" | grep -qE "^completed (success|failure)"; then echo "Sestavení už doběhlo."; exit 0; fi
+            if echo "$JOBS" | grep -qE "^(queued|in_progress|waiting|pending)"; then echo "Sestavení čeká nebo běží."; exit 0; fi
+          done
+          if [ "$COUNT" -ge 40 ]; then echo "Dost pokusů, končím."; exit 0; fi
+          gh api -X POST "$P/workflows/sestavit.yml/dispatches" -f ref=main
+          echo "Spouštím další pokus."
