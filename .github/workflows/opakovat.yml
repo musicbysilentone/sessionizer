@@ -4,6 +4,9 @@ name: Opakovat sestaveni
 on:
   schedule:
     - cron: "7,27,47 * * * *"
+  workflow_run:
+    workflows: [Sestavit]
+    types: [completed]
   workflow_dispatch:
 permissions:
   actions: write
