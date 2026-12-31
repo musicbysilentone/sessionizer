@@ -1,5 +1,5 @@
 SESSIONIZER: nahrávání kamery a Abletonu do videa 9:16
-Zkušební verze 0.3.1, macOS 13 a novější
+Zkušební verze 0.3.2, macOS 13 a novější
 
 INSTALACE
 1. Otevři aplikaci Terminál.
@@ -33,6 +33,7 @@ NAHRÁVÁNÍ
 6. Zastavíš v malém panelu dole. Video bude na ploše.
 
 ZVUK PŘES ZVUKOVKU
+- Mikrofon kamery ani Macu se nikdy nenahrává.
 - Nahraje se všechno, co hraje Ableton. Nástroj nebo mikrofon, který jde ze zvukovky
   rovnou do sluchátek a v Abletonu není slyšet, ve videu nebude.
 - Když aplikace hlásí ticho nebo jen jeden kanál, vyber v poli Zvuk vstup

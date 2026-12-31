@@ -252,8 +252,8 @@ struct HlavniObrazovka: View {
             }
             pole("Zvuk") {
                 Picker("Zvuk", selection: $model.zdrojZvuku) {
-                    Text("Přímo z Abletonu").tag(zvukAbletonu)
-                    ForEach(model.vstupy) { Text("Vstup: \($0.name)").tag($0.id) }
+                    Text("Jen z Abletonu").tag(zvukAbletonu)
+                    ForEach(model.vstupy) { Text("Záloha, loopback: \($0.name)").tag($0.id) }
                 }
             }
         }

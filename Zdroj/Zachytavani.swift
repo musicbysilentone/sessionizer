@@ -51,6 +51,7 @@ func zmerHlasitost(_ sample: CMSampleBuffer) -> Hlasitost? {
 
 // MARK: - Kamera
 
+/// Bere z kamery jen obraz. Zvukový vstup do této session nikdy nepřidávat.
 final class Kamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
     let latest = Sdilene<CVPixelBuffer?>(nil)
     private let session = AVCaptureSession()
@@ -130,7 +131,7 @@ final class Kamera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate, @unc
     }
 }
 
-// MARK: - Zvukový vstup (záložní zdroj)
+// MARK: - Vstup zvukovky (jen záloha, když ho uživatel sám vybere)
 
 final class ZvukovyVstup: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
     var onAudio: (@Sendable (CMSampleBuffer) -> Void)?
@@ -147,7 +148,18 @@ final class ZvukovyVstup: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate
                      AVCaptureDevice.DeviceType(rawValue: "AVCaptureDeviceTypeExternalUnknown")]
         }
         return AVCaptureDevice.DiscoverySession(deviceTypes: types, mediaType: .audio, position: .unspecified)
-            .devices.map { Zarizeni(id: $0.uniqueID, name: $0.localizedName) }
+            .devices.filter { !isMicrophone($0) }.map { Zarizeni(id: $0.uniqueID, name: $0.localizedName) }
+    }
+
+    /// Mikrofony v Macu, iPhonu, sluchátkách a kamerách se nenabízejí, zbydou jen zvukovky.
+    private static func isMicrophone(_ device: AVCaptureDevice) -> Bool {
+        let codes: Set<String> = ["bltn", "blue", "blea", "ccwd", "ccwl", "airp"]
+        let raw = UInt32(bitPattern: device.transportType)
+        let code = String(bytes: [24, 16, 8, 0].map { UInt8((raw >> UInt32($0)) & 255) }, encoding: .ascii) ?? ""
+        if codes.contains(code) { return true }
+        let name = device.localizedName.lowercased()
+        if ["camera", "kamera", "webcam", "facecam"].contains(where: { name.contains($0) }) { return true }
+        return Kamera.devices().contains { $0.name == device.localizedName }
     }
 
     func start(deviceID: String) {
