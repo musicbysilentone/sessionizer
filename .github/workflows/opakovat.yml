@@ -2,8 +2,6 @@
 # Tohle ho pustí znovu. Přestane, jakmile sestavení aktuální verze doběhne (dobře i špatně).
 name: Opakovat sestaveni
 on:
-  schedule:
-    - cron: "7,27,47 * * * *"
   workflow_run:
     workflows: [Sestavit]
     types: [completed]

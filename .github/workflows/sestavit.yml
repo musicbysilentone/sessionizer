@@ -2,6 +2,7 @@ name: Sestavit
 on:
   push:
     branches: [main]
+    paths: ["Zdroj/**"]
   workflow_dispatch:
 permissions:
   contents: read
